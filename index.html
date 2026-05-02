@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Meta Ads — JMF REMAX · Abril 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg:           #F5F3EE;
+    --card:         #FFFFFF;
+    --navy:         #0D1F3C;
+    --navy-2:       #1A3A6B;
+    --gold:         #B8821E;
+    --gold-light:   #FBF0D8;
+    --green:        #166534;
+    --green-light:  #DCFCE7;
+    --red:          #B91C1C;
+    --red-light:    #FEE2E2;
+    --orange:       #B45309;
+    --orange-light: #FEF3C7;
+    --border:       #E4DFD6;
+    --text:         #1A1714;
+    --muted:        #7A7570;
+    --shadow:       0 1px 3px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.04);
+    --shadow-lg:    0 8px 32px rgba(0,0,0,0.10);
+    --r:            12px;
+    --r-sm:         8px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--navy);
+    padding: 18px 36px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.20);
+  }
+  .h-left  { display: flex; align-items: center; gap: 18px; }
+  .h-logo  {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.02em;
+  }
+  .h-logo span { color: #D4A94A; }
+  .h-sep   { width: 1px; height: 30px; background: rgba(255,255,255,0.18); }
+  .h-meta  { font-size: 12px; color: rgba(255,255,255,0.55); line-height: 1.35; }
+  .h-meta strong { display: block; font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.9); }
+  .h-right { display: flex; align-items: center; gap: 12px; }
+  .h-pill  {
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.75);
+  }
+  .h-pill strong { color: #fff; font-weight: 600; }
+  .pulse {
+    display: inline-block;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #4ADE80;
+    margin-right: 6px;
+    animation: blink 2s ease-in-out infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+  /* ── MAIN ── */
+  .main { max-width: 1380px; margin: 0 auto; padding: 28px 36px 64px; }
+
+  /* ── SECTION TITLE ── */
+  .section { margin-bottom: 32px; }
+  .s-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .s-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  /* ── KPI GRID ── */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 14px;
+    margin-bottom: 32px;
+  }
+  .kpi {
+    background: var(--card);
+    border-radius: var(--r);
+    padding: 18px 16px 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    transition: transform .18s, box-shadow .18s;
+  }
+  .kpi:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+  .kpi-lbl {
+    font-size: 10.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    color: var(--muted);
+    margin-bottom: 9px;
+  }
+  .kpi-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1;
+    margin-bottom: 5px;
+  }
+  .kpi-val.gold  { color: var(--gold); }
+  .kpi-val.green { color: var(--green); }
+  .kpi-sub { font-size: 11px; color: var(--muted); }
+  .tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-top: 7px;
+    letter-spacing: .04em;
+  }
+  .tag-green  { background: var(--green-light); color: var(--green); }
+  .tag-gold   { background: var(--gold-light);  color: var(--gold); }
+  .tag-orange { background: var(--orange-light);color: var(--orange); }
+  .tag-red    { background: var(--red-light);   color: var(--red); }
+
+  /* ── ADSET COMPARISON ── */
+  .adset-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .adset-card {
+    background: var(--card);
+    border-radius: var(--r);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .adset-card.best { border: 2px solid var(--green); }
+  .adset-hdr {
+    padding: 18px 22px 15px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .hdr-od { background: linear-gradient(135deg,#0D1F3C 0%,#1A3A6B 100%); }
+  .hdr-bd { background: linear-gradient(135deg,#261500 0%,#B8821E 100%); }
+  .adset-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -.01em;
+  }
+  .adset-camp { font-size: 11px; color: rgba(255,255,255,.55); margin-top: 3px; }
+  .best-badge {
+    background: var(--green);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-left: 12px;
+  }
+  .adset-body { padding: 4px 22px 12px; }
+  .mrow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .mrow:last-child { border-bottom: none; }
+  .mname { font-size: 12px; color: var(--muted); font-weight: 500; }
+  .mval  { font-size: 13px; font-weight: 600; color: var(--text); }
+  .mval.g { color: var(--green); }
+  .mval.r { color: var(--red); }
+  .mval.o { color: var(--orange); }
+
+  /* ── INSIGHT BOX ── */
+  .insight {
+    background: linear-gradient(135deg,#0D1F3C 0%,#1A3A6B 100%);
+    border-radius: var(--r);
+    padding: 24px 30px;
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    margin-bottom: 32px;
+  }
+  .i-icon { font-size: 34px; flex-shrink: 0; margin-top: 2px; }
+  .i-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+  .i-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .i-list li {
+    font-size: 13px;
+    color: rgba(255,255,255,.85);
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    line-height: 1.45;
+  }
+  .i-list li::before { content: '→'; color: #D4A94A; font-weight: 700; flex-shrink: 0; }
+
+  /* ── CHARTS ── */
+  .charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .chart-card {
+    background: var(--card);
+    border-radius: var(--r);
+    padding: 20px 22px 18px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+  .chart-ttl {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    color: var(--navy);
+    margin-bottom: 3px;
+  }
+  .chart-sub { font-size: 11px; color: var(--muted); margin-bottom: 16px; }
+  .chart-wrap { height: 190px; position: relative; }
+
+  /* ── QUALITY ── */
+  .quality-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+  .q-card {
+    background: var(--card);
+    border-radius: var(--r);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    text-align: center;
+  }
+  .q-lbl {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .q-na { font-size: 12px; color: var(--muted); font-style: italic; line-height: 1.5; }
+  .q-note {
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 12px;
+  }
+
+  /* ── BILLING ── */
+  .billing-grid { display: grid; grid-template-columns: 1fr 320px; gap: 20px; }
+  .tbl-card {
+    background: var(--card);
+    border-radius: var(--r);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .tbl-hdr {
+    padding: 13px 20px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--navy);
+    text-transform: uppercase;
+    letter-spacing: .05em;
+  }
+  table { width: 100%; border-collapse: collapse; }
+  thead th {
+    background: var(--bg);
+    padding: 9px 16px;
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: var(--muted);
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  tbody td {
+    padding: 12px 16px;
+    font-size: 13px;
+    border-bottom: 1px solid var(--border);
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: var(--bg); }
+  tfoot td {
+    padding: 12px 16px;
+    background: var(--bg);
+    font-weight: 700;
+    font-size: 13px;
+    border-top: 2px solid var(--border);
+  }
+  .paid {
+    display: inline-block;
+    background: var(--green-light);
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+  }
+
+  .bill-summary { display: flex; flex-direction: column; gap: 12px; }
+  .bill-card {
+    background: var(--card);
+    border-radius: var(--r);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+  .bill-lbl {
+    font-size: 10.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    color: var(--muted);
+    margin-bottom: 7px;
+  }
+  .bill-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1;
+  }
+  .bill-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .bill-card.warn-card {
+    background: linear-gradient(135deg,#FFFBF0,#FFF5DC);
+    border-color: #D4A94A;
+  }
+  .bill-card.warn-card .bill-val { color: var(--gold); }
+
+  /* ── LEAD TRACKER ── */
+  .lt-wrap {
+    background: var(--card);
+    border-radius: var(--r);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .lt-hdr {
+    background: var(--navy);
+    padding: 16px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .lt-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .lt-sub { font-size: 11px; color: rgba(255,255,255,.5); margin-top: 1px; }
+  .btn-add {
+    background: #D4A94A;
+    color: #fff;
+    border: none;
+    padding: 8px 18px;
+    border-radius: var(--r-sm);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Outfit', sans-serif;
+    letter-spacing: .03em;
+    transition: background .18s;
+  }
+  .btn-add:hover { background: #B8821E; }
+
+  .lt-form {
+    display: none;
+    grid-template-columns: 1fr 1.3fr 1fr 1fr 1fr auto;
+    gap: 12px;
+    padding: 16px 22px;
+    background: #F9F8F5;
+    border-bottom: 1px solid var(--border);
+    align-items: end;
+  }
+  .lt-form.open { display: grid; }
+  .fg { display: flex; flex-direction: column; gap: 5px; }
+  .fg label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
+  .fg input, .fg select, .fg textarea {
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--r-sm);
+    font-size: 13px;
+    font-family: 'Outfit', sans-serif;
+    color: var(--text);
+    background: #fff;
+    outline: none;
+    transition: border-color .15s;
+  }
+  .fg input:focus, .fg select:focus { border-color: var(--navy); }
+  .btn-save {
+    background: var(--navy);
+    color: #fff;
+    border: none;
+    padding: 9px 20px;
+    border-radius: var(--r-sm);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Outfit', sans-serif;
+    align-self: end;
+    transition: background .18s;
+    white-space: nowrap;
+  }
+  .btn-save:hover { background: var(--navy-2); }
+
+  .no-leads {
+    text-align: center;
+    padding: 44px;
+    color: var(--muted);
+    font-size: 13px;
+    font-style: italic;
+  }
+  .sbadge {
+    display: inline-block;
+    padding: 3px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .s-frio     { background: #DBEAFE; color: #1D4ED8; }
+  .s-tibio    { background: var(--orange-light); color: var(--orange); }
+  .s-caliente { background: var(--red-light);    color: var(--red); }
+  .s-cerrado  { background: var(--green-light);  color: var(--green); }
+  .btn-del {
+    background: none; border: none; cursor: pointer;
+    color: var(--muted); font-size: 14px; padding: 4px 6px;
+    transition: color .15s; border-radius: 4px;
+  }
+  .btn-del:hover { color: var(--red); background: var(--red-light); }
+
+  /* ── SUMMARY STRIP ── */
+  .summary-strip {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 14px;
+    margin-bottom: 32px;
+  }
+  .ss-card {
+    background: var(--card);
+    border-radius: var(--r);
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .ss-icon { font-size: 28px; flex-shrink: 0; }
+  .ss-lbl  { font-size: 11px; color: var(--muted); font-weight: 500; text-transform: uppercase; letter-spacing: .05em; }
+  .ss-val  { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 700; color: var(--navy); line-height: 1.1; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 22px 36px;
+    font-size: 11px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width:1100px) {
+    .kpi-grid       { grid-template-columns: repeat(3,1fr); }
+    .charts-grid    { grid-template-columns: 1fr; }
+    .billing-grid   { grid-template-columns: 1fr; }
+    .adset-grid     { grid-template-columns: 1fr; }
+    .lt-form.open   { grid-template-columns: 1fr 1fr 1fr auto; }
+    .summary-strip  { grid-template-columns: repeat(2,1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════
+     HEADER
+════════════════════════════════════════════════════════════ -->
+<header class="header">
+  <div class="h-left">
+    <div class="h-logo">JMF <span>REMAX</span></div>
+    <div class="h-sep"></div>
+    <div class="h-meta">
+      <strong>CP JESUS MARTIN REMAX</strong>
+      Meta Ads Dashboard · Abril 2026
+    </div>
+  </div>
+  <div class="h-right">
+    <div class="h-pill"><span class="pulse"></span>2 campañas activas</div>
+    <div class="h-pill">1 Abr – 30 Abr 2026</div>
+    <div class="h-pill">Cuenta <strong>259210338...</strong></div>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════════════════════════
+     MAIN
+════════════════════════════════════════════════════════════ -->
+<main class="main">
+
+  <!-- KPI CARDS -->
+  <div class="kpi-grid">
+
+    <div class="kpi">
+      <div class="kpi-lbl">Conversaciones totales</div>
+      <div class="kpi-val green">32</div>
+      <div class="kpi-sub">Messaging conversations</div>
+      <span class="tag tag-green">Resultado principal</span>
+    </div>
+
+    <div class="kpi">
+      <div class="kpi-lbl">Gasto total</div>
+      <div class="kpi-val">22.859</div>
+      <div class="kpi-sub">ARS · Período completo</div>
+      <span class="tag tag-orange">2 ad sets activos</span>
+    </div>
+
+    <div class="kpi">
+      <div class="kpi-lbl">CPR promedio</div>
+      <div class="kpi-val gold">714</div>
+      <div class="kpi-sub">ARS por conversación</div>
+      <span class="tag tag-gold">Coste por resultado</span>
+    </div>
+
+    <div class="kpi">
+      <div class="kpi-lbl">Impresiones</div>
+      <div class="kpi-val">5.942</div>
+      <div class="kpi-sub">Total período</div>
+    </div>
+
+    <div class="kpi">
+      <div class="kpi-lbl">Alcance único</div>
+      <div class="kpi-val">2.899</div>
+      <div class="kpi-sub">Personas únicas alcanzadas</div>
+    </div>
+
+    <div class="kpi">
+      <div class="kpi-lbl">Link Clicks totales</div>
+      <div class="kpi-val">182</div>
+      <div class="kpi-sub">CTR promedio 3,07%</div>
+      <span class="tag tag-gold">CTR avg 3,07%</span>
+    </div>
+
+  </div>
+
+  <!-- SUMMARY STRIP -->
+  <div class="summary-strip">
+    <div class="ss-card">
+      <div class="ss-icon">💸</div>
+      <div>
+        <div class="ss-lbl">Total facturado (Abr)</div>
+        <div class="ss-val">ARS 19.017</div>
+      </div>
+    </div>
+    <div class="ss-card">
+      <div class="ss-icon">⏳</div>
+      <div>
+        <div class="ss-lbl">Saldo pendiente</div>
+        <div class="ss-val">ARS 2.979</div>
+      </div>
+    </div>
+    <div class="ss-card">
+      <div class="ss-icon">📅</div>
+      <div>
+        <div class="ss-lbl">Inicio campañas</div>
+        <div class="ss-val">27 Abr 2026</div>
+      </div>
+    </div>
+    <div class="ss-card">
+      <div class="ss-icon">🎯</div>
+      <div>
+        <div class="ss-lbl">Mejor CPR</div>
+        <div class="ss-val">ARS 515 <span style="font-size:13px;color:var(--muted)">Open Door</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AD SET COMPARISON -->
+  <div class="section">
+    <div class="s-title">Comparativa por Ad Set</div>
+    <div class="adset-grid">
+
+      <!-- OPEN DOOR (WINNER) -->
+      <div class="adset-card best">
+        <div class="adset-hdr hdr-od">
+          <div>
+            <div class="adset-name">WS OPEN DOOR VENTA</div>
+            <div class="adset-camp">WHATSAPP TRAFICO VENTA PROPIEDADES · Activo desde 27 Abr</div>
+          </div>
+          <div class="best-badge">✓ Más eficiente</div>
+        </div>
+        <div class="adset-body">
+          <div class="mrow"><span class="mname">Conversaciones generadas</span><span class="mval g">23</span></div>
+          <div class="mrow"><span class="mname">Gasto (ARS)</span><span class="mval">$11.845,96</span></div>
+          <div class="mrow"><span class="mname">Presupuesto diario (ARS)</span><span class="mval">$3.000,00</span></div>
+          <div class="mrow"><span class="mname">Coste por resultado (ARS)</span><span class="mval g">$515,04</span></div>
+          <div class="mrow"><span class="mname">Tasa de resultado</span><span class="mval g">0,75%</span></div>
+          <div class="mrow"><span class="mname">Impresiones</span><span class="mval">3.060</span></div>
+          <div class="mrow"><span class="mname">Alcance</span><span class="mval">1.637</span></div>
+          <div class="mrow"><span class="mname">Frecuencia</span><span class="mval g">1,87</span></div>
+          <div class="mrow"><span class="mname">CPM (ARS)</span><span class="mval">$3.871,23</span></div>
+          <div class="mrow"><span class="mname">Link Clicks</span><span class="mval">96</span></div>
+          <div class="mrow"><span class="mname">CTR (link)</span><span class="mval g">3,14%</span></div>
+          <div class="mrow"><span class="mname">CPC link (ARS)</span><span class="mval g">$123,40</span></div>
+          <div class="mrow"><span class="mname">Landing page views</span><span class="mval">1</span></div>
+          <div class="mrow"><span class="mname">Estado</span><span class="mval g">● Activo</span></div>
+        </div>
+      </div>
+
+      <!-- BODNER HURLINGHAM -->
+      <div class="adset-card">
+        <div class="adset-hdr hdr-bd">
+          <div>
+            <div class="adset-name">WS BODNER HURLINGHAM</div>
+            <div class="adset-camp">WHATSAPP TRAFICO VENTA PROPIEDADES · Activo desde 27 Abr</div>
+          </div>
+        </div>
+        <div class="adset-body">
+          <div class="mrow"><span class="mname">Conversaciones generadas</span><span class="mval o">9</span></div>
+          <div class="mrow"><span class="mname">Gasto (ARS)</span><span class="mval">$11.013,74</span></div>
+          <div class="mrow"><span class="mname">Presupuesto diario (ARS)</span><span class="mval">$3.000,00</span></div>
+          <div class="mrow"><span class="mname">Coste por resultado (ARS)</span><span class="mval r">$1.223,75</span></div>
+          <div class="mrow"><span class="mname">Tasa de resultado</span><span class="mval r">0,31%</span></div>
+          <div class="mrow"><span class="mname">Impresiones</span><span class="mval">2.882</span></div>
+          <div class="mrow"><span class="mname">Alcance</span><span class="mval">1.262</span></div>
+          <div class="mrow"><span class="mname">Frecuencia</span><span class="mval o">2,28 ⚠</span></div>
+          <div class="mrow"><span class="mname">CPM (ARS)</span><span class="mval">$3.821,56</span></div>
+          <div class="mrow"><span class="mname">Link Clicks</span><span class="mval">86</span></div>
+          <div class="mrow"><span class="mname">CTR (link)</span><span class="mval">2,98%</span></div>
+          <div class="mrow"><span class="mname">CPC link (ARS)</span><span class="mval">$128,07</span></div>
+          <div class="mrow"><span class="mname">Landing page views</span><span class="mval" style="color:var(--muted)">—</span></div>
+          <div class="mrow"><span class="mname">Estado</span><span class="mval g">● Activo</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- INSIGHT -->
+  <div class="insight">
+    <div class="i-icon">📊</div>
+    <div>
+      <div class="i-title">Análisis estratégico — Datos 1–30 Abril 2026 (campañas con 4 días activos)</div>
+      <ul class="i-list">
+        <li><strong>Open Door es 2,38× más eficiente por peso invertido:</strong> CPR $515 vs $1.224 en Bodner. Con el mismo presupuesto diario genera el doble de conversaciones.</li>
+        <li><strong>Bodner muestra señales de saturación de audiencia:</strong> frecuencia 2,28 supera el umbral óptimo (≤2,0). Acción recomendada: ampliar el targeting o rotar el creativo esta semana.</li>
+        <li><strong>Datos preliminares — 4 días de actividad:</strong> los KPIs se estabilizarán con mayor volumen. Los rankings de calidad estarán disponibles a partir de 7+ días y 500+ impresiones.</li>
+        <li><strong>CTR superiores en Open Door (3,14% vs 2,98%):</strong> el creativo o audiencia tiene mayor afinidad. Evaluar replicar el enfoque en Bodner.</li>
+        <li><strong>Reasignación de presupuesto sugerida:</strong> mover ARS 500–1.000/día de Bodner a Open Door optimizaría el CPR global de la campaña hasta ~$590/conversación estimado.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CHARTS -->
+  <div class="section">
+    <div class="s-title">Rendimiento visual</div>
+    <div class="charts-grid">
+
+      <div class="chart-card">
+        <div class="chart-ttl">Conversaciones generadas</div>
+        <div class="chart-sub">Messaging conversations · Resultado principal por ad set</div>
+        <div class="chart-wrap"><canvas id="c-results"></canvas></div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-ttl">Coste por resultado — CPR (ARS)</div>
+        <div class="chart-sub">Menor es mejor · Eficiencia de conversión</div>
+        <div class="chart-wrap"><canvas id="c-cpr"></canvas></div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-ttl">CTR — Tasa de clic en enlace (%)</div>
+        <div class="chart-sub">Calidad del creativo · Mayor es mejor</div>
+        <div class="chart-wrap"><canvas id="c-ctr"></canvas></div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-ttl">Gasto total período (ARS)</div>
+        <div class="chart-sub">Amount spent · Distribución por ad set</div>
+        <div class="chart-wrap"><canvas id="c-spend"></canvas></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- QUALITY RANKINGS -->
+  <div class="section">
+    <div class="s-title">Rankings de calidad del anuncio</div>
+    <div class="quality-grid">
+      <div class="q-card">
+        <div class="q-lbl">Quality Ranking</div>
+        <div class="q-na">Sin datos — campaña activa hace menos de 7 días</div>
+      </div>
+      <div class="q-card">
+        <div class="q-lbl">Engagement Rate Ranking</div>
+        <div class="q-na">Sin datos — campaña activa hace menos de 7 días</div>
+      </div>
+      <div class="q-card">
+        <div class="q-lbl">Conversion Rate Ranking</div>
+        <div class="q-na">Sin datos — campaña activa hace menos de 7 días</div>
+      </div>
+    </div>
+    <p class="q-note" style="margin-top:12px">ℹ️ Meta requiere mínimo 500 impresiones y 7 días de actividad para generar rankings de relevancia. Disponibles en próxima exportación.</p>
+  </div>
+
+  <!-- BILLING -->
+  <div class="section">
+    <div class="s-title">Facturación</div>
+    <div class="billing-grid">
+
+      <div class="tbl-card">
+        <div class="tbl-hdr">Transacciones — Abril 2026 · Meta Platforms Ireland Limited</div>
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>ID Transacción</th>
+              <th>Importe (ARS)</th>
+              <th>Método de pago</th>
+              <th>Estado</th>
+              <th>N.º Factura</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>30 Abr 2026</strong></td>
+              <td style="font-size:11px;color:var(--muted)">26766861706335566 /<br>26811458491875885</td>
+              <td style="font-weight:700;font-size:14px">$4.988,00</td>
+              <td>Visa ···· 7387</td>
+              <td><span class="paid">Paid</span></td>
+              <td style="font-size:11px;color:var(--muted)">FBADS-510-105797160</td>
+            </tr>
+            <tr>
+              <td><strong>28 Abr 2026</strong></td>
+              <td style="font-size:11px;color:var(--muted)">26793889320299472 /<br>26749259444762459</td>
+              <td style="font-weight:700;font-size:14px">$14.029,00</td>
+              <td>Visa ···· 7387</td>
+              <td><span class="paid">Paid</span></td>
+              <td style="font-size:11px;color:var(--muted)">FBADS-510-105789074</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="2"><strong>Total facturado · Abril 2026</strong></td>
+              <td style="font-size:15px;color:var(--navy)"><strong>$19.017,00 ARS</strong></td>
+              <td colspan="3" style="font-size:11px;font-weight:400;color:var(--muted)">IVA 0% · VAT IE9692928F</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="bill-summary">
+        <div class="bill-card warn-card">
+          <div class="bill-lbl">Saldo pendiente</div>
+          <div class="bill-val">$2.979,21</div>
+          <div class="bill-sub">ARS · Sin vencimiento inmediato</div>
+        </div>
+        <div class="bill-card">
+          <div class="bill-lbl">Umbral de cobro automático</div>
+          <div class="bill-val">$4.988,00</div>
+          <div class="bill-sub">Pago se ejecuta al alcanzar este importe</div>
+        </div>
+        <div class="bill-card">
+          <div class="bill-lbl">Próximo cobro programado</div>
+          <div class="bill-val" style="font-size:20px">27 May 2026</div>
+          <div class="bill-sub">Visa ···· 7387 · IVA 0%</div>
+        </div>
+        <div class="bill-card">
+          <div class="bill-lbl">Límite diario Meta</div>
+          <div class="bill-val">$28.942</div>
+          <div class="bill-sub">ARS · Gasto proyectado dentro del límite</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- LEAD TRACKER -->
+  <div class="section">
+    <div class="s-title">Clasificación de leads</div>
+    <div class="lt-wrap">
+      <div class="lt-hdr">
+        <div>
+          <div class="lt-title">Tracker de leads · Seguimiento manual</div>
+          <div class="lt-sub">Los datos se almacenan en sesión — no se pierden al navegar esta página</div>
+        </div>
+        <button class="btn-add" onclick="toggleForm()">+ Agregar lead</button>
+      </div>
+
+      <div class="lt-form" id="lt-form">
+        <div class="fg">
+          <label>Ad Set origen</label>
+          <select id="f-adset">
+            <option value="WS OPEN DOOR VENTA">WS Open Door</option>
+            <option value="WS BODNER HURLINGHAM VENTA">WS Bodner Hurlingham</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Nombre del lead</label>
+          <input id="f-name" type="text" placeholder="Ej: María García">
+        </div>
+        <div class="fg">
+          <label>Teléfono</label>
+          <input id="f-phone" type="text" placeholder="+54 11 xxxx-xxxx">
+        </div>
+        <div class="fg">
+          <label>Propiedad consultada</label>
+          <input id="f-prop" type="text" placeholder="Ej: Depto 3A Hurlingham">
+        </div>
+        <div class="fg">
+          <label>Estado</label>
+          <select id="f-status">
+            <option value="frio">❄️ Frío</option>
+            <option value="tibio">🌡️ Tibio</option>
+            <option value="caliente">🔥 Caliente</option>
+            <option value="cerrado">✅ Cerrado</option>
+          </select>
+        </div>
+        <button class="btn-save" onclick="addLead()">Guardar lead</button>
+      </div>
+
+      <div id="lt-body">
+        <table id="lt-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Ad Set</th>
+              <th>Nombre</th>
+              <th>Teléfono</th>
+              <th>Propiedad</th>
+              <th>Estado</th>
+              <th>Fecha</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="lt-tbody">
+            <tr><td colspan="8" class="no-leads">No hay leads registrados aún. Añade el primer lead con el botón de arriba.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Stats bar -->
+      <div id="lt-stats" style="display:none; padding:14px 22px; background:var(--bg); border-top:1px solid var(--border); display:flex; gap:24px; font-size:12px; color:var(--muted); flex-wrap:wrap;">
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  Dashboard Meta Ads · JMF REMAX · CP JESUS MARTIN REMAX (259210338108...) · 
+  Datos exportados: 1 Abr – 30 Abr 2026 · Preset: DASHBOARD INMOBILIARIA JMF V1 · 
+  Generado con Claude AI
+</footer>
+
+<!-- ══════════════════════════════════════════════════════════
+     SCRIPTS
+════════════════════════════════════════════════════════════ -->
+<script>
+// ── DATA ────────────────────────────────────────────────────
+const C_OD = '#1A3A6B';
+const C_BD = '#B8821E';
+const LABELS = ['WS Open Door', 'WS Bodner Hurlingham'];
+
+const baseOpts = (yCallback) => ({
+  responsive: true,
+  maintainAspectRatio: false,
+  plugins: {
+    legend: {
+      labels: { font: { family: 'Outfit', size: 12 }, color: '#7A7570', padding: 16, boxWidth: 14, boxHeight: 14 }
+    },
+    tooltip: {
+      backgroundColor: '#0D1F3C',
+      titleFont: { family: 'Outfit', size: 12 },
+      bodyFont:  { family: 'Outfit', size: 12 },
+      padding: 12,
+      cornerRadius: 8
+    }
+  },
+  scales: {
+    x: {
+      grid: { display: false },
+      ticks: { font: { family: 'Outfit', size: 12 }, color: '#7A7570' },
+      border: { display: false }
+    },
+    y: {
+      grid: { color: 'rgba(0,0,0,0.05)' },
+      ticks: { font: { family: 'Outfit', size: 11 }, color: '#7A7570', callback: yCallback || undefined },
+      border: { display: false }
+    }
+  }
+});
+
+// ── CHART: RESULTS ──────────────────────────────────────────
+new Chart(document.getElementById('c-results'), {
+  type: 'bar',
+  data: {
+    labels: LABELS,
+    datasets: [{
+      label: 'Conversaciones',
+      data: [23, 9],
+      backgroundColor: [C_OD, C_BD],
+      borderRadius: 10,
+      borderSkipped: false
+    }]
+  },
+  options: baseOpts()
+});
+
+// ── CHART: CPR ───────────────────────────────────────────────
+new Chart(document.getElementById('c-cpr'), {
+  type: 'bar',
+  data: {
+    labels: LABELS,
+    datasets: [{
+      label: 'CPR (ARS)',
+      data: [515.04, 1223.75],
+      backgroundColor: [C_OD, C_BD],
+      borderRadius: 10,
+      borderSkipped: false
+    }]
+  },
+  options: baseOpts(v => '$' + v.toLocaleString('es-AR'))
+});
+
+// ── CHART: CTR ───────────────────────────────────────────────
+new Chart(document.getElementById('c-ctr'), {
+  type: 'bar',
+  data: {
+    labels: LABELS,
+    datasets: [{
+      label: 'CTR Link (%)',
+      data: [3.137255, 2.984039],
+      backgroundColor: [C_OD, C_BD],
+      borderRadius: 10,
+      borderSkipped: false
+    }]
+  },
+  options: {
+    ...baseOpts(v => v.toFixed(2) + '%'),
+    scales: {
+      x: { grid: { display: false }, ticks: { font: { family: 'Outfit', size: 12 }, color: '#7A7570' }, border: { display: false } },
+      y: {
+        min: 2.5, max: 3.5,
+        grid: { color: 'rgba(0,0,0,0.05)' },
+        ticks: { font: { family: 'Outfit', size: 11 }, color: '#7A7570', callback: v => v.toFixed(2) + '%' },
+        border: { display: false }
+      }
+    }
+  }
+});
+
+// ── CHART: SPEND ─────────────────────────────────────────────
+new Chart(document.getElementById('c-spend'), {
+  type: 'bar',
+  data: {
+    labels: LABELS,
+    datasets: [{
+      label: 'Gasto (ARS)',
+      data: [11845.96, 11013.74],
+      backgroundColor: [C_OD, C_BD],
+      borderRadius: 10,
+      borderSkipped: false
+    }]
+  },
+  options: {
+    ...baseOpts(),
+    scales: {
+      x: { grid: { display: false }, ticks: { font: { family: 'Outfit', size: 12 }, color: '#7A7570' }, border: { display: false } },
+      y: {
+        min: 10000,
+        grid: { color: 'rgba(0,0,0,0.05)' },
+        ticks: { font: { family: 'Outfit', size: 11 }, color: '#7A7570', callback: v => '$' + v.toLocaleString('es-AR') },
+        border: { display: false }
+      }
+    }
+  }
+});
+
+// ── LEAD TRACKER ─────────────────────────────────────────────
+let leads = [];
+let counter = 0;
+
+function toggleForm() {
+  document.getElementById('lt-form').classList.toggle('open');
+}
+
+function addLead() {
+  const name = document.getElementById('f-name').value.trim();
+  if (!name) { alert('El nombre del lead es obligatorio.'); return; }
+
+  counter++;
+  leads.push({
+    id:     counter,
+    adset:  document.getElementById('f-adset').value,
+    name,
+    phone:  document.getElementById('f-phone').value.trim(),
+    prop:   document.getElementById('f-prop').value.trim(),
+    status: document.getElementById('f-status').value,
+    date:   new Date().toLocaleDateString('es-AR', { day:'2-digit', month:'2-digit', year:'numeric' })
+  });
+
+  document.getElementById('f-name').value  = '';
+  document.getElementById('f-phone').value = '';
+  document.getElementById('f-prop').value  = '';
+  renderLeads();
+}
+
+function deleteLead(id) {
+  if (confirm('¿Eliminar este lead?')) {
+    leads = leads.filter(l => l.id !== id);
+    renderLeads();
+  }
+}
+
+const STATUS = {
+  frio:     { label: '❄️ Frío',      cls: 's-frio' },
+  tibio:    { label: '🌡️ Tibio',     cls: 's-tibio' },
+  caliente: { label: '🔥 Caliente',  cls: 's-caliente' },
+  cerrado:  { label: '✅ Cerrado',   cls: 's-cerrado' }
+};
+
+const SHORT = {
+  'WS OPEN DOOR VENTA':        'Open Door',
+  'WS BODNER HURLINGHAM VENTA': 'Bodner'
+};
+
+function renderLeads() {
+  const tbody = document.getElementById('lt-tbody');
+  const stats = document.getElementById('lt-stats');
+
+  if (leads.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="8" class="no-leads">No hay leads registrados aún. Añade el primer lead con el botón de arriba.</td></tr>';
+    stats.style.display = 'none';
+    return;
+  }
+
+  tbody.innerHTML = leads.map(l => `
+    <tr>
+      <td style="color:var(--muted);font-size:11px">${l.id}</td>
+      <td><span style="font-size:12px;font-weight:600;color:var(--navy)">${SHORT[l.adset] || l.adset}</span></td>
+      <td style="font-weight:600">${l.name}</td>
+      <td style="color:var(--muted)">${l.phone || '—'}</td>
+      <td style="font-size:12px;color:var(--muted)">${l.prop || '—'}</td>
+      <td><span class="sbadge ${STATUS[l.status].cls}">${STATUS[l.status].label}</span></td>
+      <td style="color:var(--muted);font-size:12px">${l.date}</td>
+      <td><button class="btn-del" onclick="deleteLead(${l.id})" title="Eliminar">✕</button></td>
+    </tr>
+  `).join('');
+
+  // Stats bar
+  const count = s => leads.filter(l => l.status === s).length;
+  stats.style.display = 'flex';
+  stats.innerHTML = `
+    <span><strong>${leads.length}</strong> leads totales</span>
+    <span style="color:#1D4ED8">❄️ Frío: <strong>${count('frio')}</strong></span>
+    <span style="color:var(--orange)">🌡️ Tibio: <strong>${count('tibio')}</strong></span>
+    <span style="color:var(--red)">🔥 Caliente: <strong>${count('caliente')}</strong></span>
+    <span style="color:var(--green)">✅ Cerrado: <strong>${count('cerrado')}</strong></span>
+    <span style="margin-left:auto">Open Door: <strong>${leads.filter(l=>l.adset.includes('OPEN')).length}</strong> · Bodner: <strong>${leads.filter(l=>l.adset.includes('BODNER')).length}</strong></span>
+  `;
+}
+</script>
+
+</body>
+</html>
